@@ -45,9 +45,9 @@
     "bin": ["src/scripts/smvc-create-controller", "src/scripts/smvc-create-controller-wizard"],
     "scripts": {
         "test": "vendor/bin/phpunit --coverage-text --display-all-issues",
-        "rector": "vendor/bin/rector process src --dry-run",
-        "psalm": "vendor/bin/psalm",
+        "rector": "vendor/bin/rector --clear-cache process src --dry-run",
+        "psalm": "vendor/bin/psalm --threads=1",
         "psalm-clear-cache": "vendor/bin/psalm --clear-global-cache && vendor/bin/psalm --clear-cache",
-        "qa": "composer test && composer rector  && composer psalm-clear-cache && composer psalm"
+        "qa": "composer test && composer rector && composer psalm-clear-cache && composer psalm"
     }
 }
