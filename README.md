@@ -11,9 +11,11 @@
 ![GitHub commits since latest release (by date) for a branch](https://img.shields.io/github/commits-since/rotexsoft/slim-skeleton-mvc-tools/latest) &nbsp;
 ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/rotexsoft/slim-skeleton-mvc-tools/master) &nbsp;
 ![GitHub Release Date](https://img.shields.io/github/release-date/rotexsoft/slim-skeleton-mvc-tools) &nbsp;
+<!--
 <a href="https://libraries.io/packagist/rotexsoft%2Fslim-skeleton-mvc-tools">
 <img alt="Libraries.io dependency status for GitHub repo" src="https://img.shields.io/librariesio/github/rotexsoft/slim-skeleton-mvc-tools">
 </a>
+-->
 
 
 ### Introduction
@@ -34,7 +36,7 @@ or
 
 ### Requirements
 
-* PHP 5.5+ (version 1.x) or PHP 5.6+ (version 2.x) or PHP 7.2+ (version 3.x) or PHP 7.4+ (version 4.x) or PHP 8.1+ (version 5.x) or PHP 8.2+ (version 6.x)
+* PHP 5.5+ (version 1.x) or PHP 5.6+ (version 2.x) or PHP 7.2+ (version 3.x) or PHP 7.4+ (version 4.x) or PHP 8.1+ (version 5.x) or PHP 8.2+ (version 6.x & 7.x)
 * Compatibility with HHVM not guaranteed
 
 ### Installation
