@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace SlimMvcTools\Controllers;
 
-use \Psr\Http\Message\ServerRequestInterface,
-    \Psr\Http\Message\ResponseInterface,
-    \SlimMvcTools\AppSettingsKeys,
-    \SlimMvcTools\ContainerKeys,
-    \SlimMvcTools\Utils;
+use \Psr\Http\Message\ServerRequestInterface;
+use \Psr\Http\Message\ResponseInterface;
+use \SlimMvcTools\AppSettingsKeys;
+use \SlimMvcTools\ContainerKeys;
+use \SlimMvcTools\Utils;
 
 /**
  * A base controller class that should be extended to build mvc controllers
@@ -19,8 +19,11 @@ use \Psr\Http\Message\ServerRequestInterface,
 class BaseController
 {
     public const RESPONSE_CONTENT_TYPE_HEADER_KEY = 'Content-Type';
+    
     public const RESPONSE_CONTENT_TYPE_JSON = 'application/json';
+    
     public const RESPONSE_CONTENT_TYPE_CSV = 'text/csv; charset=UTF-8';
+    
     public const RESPONSE_CONTENT_TYPE_HTML = 'text/html; charset=UTF-8';
     
     /**
@@ -32,7 +35,7 @@ class BaseController
      * View object for rendering view files associated with controller actions.
      */
     protected \Rotexsoft\FileRenderer\Renderer $view_renderer;
-
+    
     /**
      * An auth object used by the following methods of this class:
      *  - isLoggedIn
@@ -504,7 +507,7 @@ class BaseController
      * @param string $file_name name of the file (including extension eg. `read.php`)
      *                          containing valid php to be executed and returned as
      *                          string.
-     * @param array $data an array of data to be passed to the layout file. Each
+     * @param array<string, mixed> $data an array of data to be passed to the layout file. Each
      *                    key in this array is automatically converted to php
      *                    variables accessible in the layout file.
      *                    Eg. passing ['content'=>'yabadabadoo'] to this method
@@ -548,7 +551,7 @@ class BaseController
      * @param string $file_name name of the file (including extension eg. `read.php`)
      *                          containing valid php to be executed and returned as
      *                          string.
-     * @param array $data an array of data to be passed to the view file. Each
+     * @param array<string, mixed> $data an array of data to be passed to the view file. Each
      *                    key in this array is automatically converted to php
      *                    variables accessible in the view file.
      *                    Eg. passing ['content'=>'yabadabadoo'] to this method
@@ -905,7 +908,7 @@ class BaseController
              */
             $_msg = $this->vespula_locale->gettext('base_controller_do_login_auth_v_auth_exception_general_msg');
 
-            if(\in_array($vaExc->getMessage(), $backendIssues) || str_starts_with($vaExc->getMessage(), 'File not found ')) {
+            if(\in_array($vaExc->getMessage(), $backendIssues, true) || str_starts_with($vaExc->getMessage(), 'File not found ')) {
                 /**
                  * @psalm-suppress MixedAssignment 
                  * @psalm-suppress MixedOperand
@@ -913,7 +916,7 @@ class BaseController
                 $_msg = $this->vespula_locale->gettext('base_controller_do_login_auth_v_auth_exception_back_end_msg');
             }
 
-            if(\in_array($vaExc->getMessage(), $usernamePswdMismatchIssues)) {
+            if(\in_array($vaExc->getMessage(), $usernamePswdMismatchIssues, true)) {
                 /**
                  * @psalm-suppress MixedAssignment 
                  * @psalm-suppress MixedOperand
@@ -1150,7 +1153,8 @@ class BaseController
                 [
                     'login', 'action-login', 'actionlogin', 'action_login',
                     'logout', 'action-logout', 'actionlogout', 'action_logout'
-                ]
+                ],
+                true
             )
         ) { return $this; }
 

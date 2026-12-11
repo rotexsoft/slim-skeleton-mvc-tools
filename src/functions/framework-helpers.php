@@ -105,9 +105,9 @@ function sMVC_CreateController(
  */
 function sMVC_DumpAuthinfo(\Vespula\Auth\Auth $auth): string {
 
-    return 'Login Status: ' . ( $auth->getSession()->getStatus() ?? '' ) . PHP_EOL
-         . 'Logged in Person\'s Username: ' . ( $auth->getUsername() ?? '' ).PHP_EOL
-         . 'Logged in User\'s Data: ' . PHP_EOL . print_r($auth->getUserdata(), true);
+    return "Login Status: " . ( $auth->getSession()->getStatus() ?? '' ) . PHP_EOL
+         . "Logged in Person's Username: " . ( $auth->getUsername() ?? '' ).PHP_EOL
+         . "Logged in User's Data: " . PHP_EOL . print_r($auth->getUserdata(), true);
 }
 
 /**

@@ -18,6 +18,14 @@ class MvcRouteHandler {
         protected bool $auto_prepend_action_to_method_name = false
     ) { }
     
+    /**
+     * 
+     * @param array<string, mixed> $args
+     * 
+     * @throws \Slim\Exception\HttpInternalServerErrorException
+     * @throws \Slim\Exception\HttpBadRequestException
+     * @throws \Slim\Exception\HttpNotFoundException
+     */
     public function __invoke(
         \Psr\Http\Message\ServerRequestInterface $req,
         \Psr\Http\Message\ResponseInterface $resp,

@@ -11,7 +11,10 @@ namespace SlimMvcTools;
 class AppEnvironments {
 
     public const DEV = 'development';
+    
     public const PRODUCTION = 'production';
+    
     public const STAGING = 'staging';
+    
     public const TESTING = 'testing';
 }

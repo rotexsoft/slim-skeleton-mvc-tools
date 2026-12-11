@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace SlimMvcTools;
 
-use \SlimMvcTools\ContainerKeys,
-    \Slim\Exception\HttpException;
+use \SlimMvcTools\ContainerKeys;
+use \Slim\Exception\HttpException;
 
 /**
  *

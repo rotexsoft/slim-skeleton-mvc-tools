@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-//use Rector\Set\ValueObject\SetList;
 use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
@@ -17,6 +16,10 @@ return RectorConfig::configure()
             typeDeclarationDocblocks: true,
         )
         ->withSkip([
+            \Rector\Php80\Rector\NotIdentical\MbStrContainsRector::class => [
+                __DIR__ . '/src/functions/str-helpers.php'
+            ],
+            \Rector\EarlyReturn\Rector\If_\RemoveAlwaysElseRector::class,
             \Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector::class,
             \Rector\DeadCode\Rector\TryCatch\RemoveDeadCatchRector::class,
             \Rector\Php81\Rector\MethodCall\RemoveReflectionSetAccessibleCallsRector::class,

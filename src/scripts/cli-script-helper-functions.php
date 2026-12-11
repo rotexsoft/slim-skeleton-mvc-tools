@@ -7,7 +7,9 @@ include_once __DIR__.DIRECTORY_SEPARATOR."..".DIRECTORY_SEPARATOR."functions".DI
 
 interface CliExitCodes {
     public const SUCCESS_EXIT   = 0; // printInfo should be used for related messages
+    
     public const FAILURE_EXIT   = 1; // printError should be used for related messages
+    
     public const EXCEPTION_EXIT = 2; // printError should be used for related messages
 }
 
