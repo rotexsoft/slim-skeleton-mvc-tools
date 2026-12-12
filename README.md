@@ -36,7 +36,13 @@ or
 
 ### Requirements
 
-* PHP 5.5+ (version 1.x) or PHP 5.6+ (version 2.x) or PHP 7.2+ (version 3.x) or PHP 7.4+ (version 4.x) or PHP 8.1+ (version 5.x) or PHP 8.2+ (version 6.x & 7.x)
+* PHP 5.5+ (version 1.x)
+* PHP 5.6+ (version 2.x)
+* PHP 7.2+ (version 3.x)
+* PHP 7.4+ (version 4.x)
+* PHP 8.1+ (version 5.x)
+* PHP 8.2+ (version 6.x & 7.x)
+* PHP 8.3+ (version 8.x)
 
 ### Installation
 `composer require rotexsoft/slim-skeleton-mvc-tools`
@@ -45,7 +51,8 @@ or
 
 These are the branches in this repository:
 
-- **master:** contains code for the latest major version of this package (currently 7.x)
+- **master:** contains code for the latest major version of this package (currently 8.x)
+- **7.x:** contains code for the **6.x** versions of this package
 - **6.x:** contains code for the **6.x** versions of this package
 - **5.x:** contains code for the **5.x** versions of this package
 - **4.x:** contains code for the **4.x** versions of this package. No new features, only bug fixes accepted.

@@ -6,7 +6,7 @@ use Rector\Config\RectorConfig;
 return RectorConfig::configure()
         ->withPhpSets(
             // PHP 5.3 up to 8.2
-            php82: true,
+            php83: true,
         )
         ->withPreparedSets(
             codeQuality: true,
