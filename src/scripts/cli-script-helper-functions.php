@@ -6,11 +6,11 @@ namespace SlimMvcTools\Functions\CliHelpers;
 include_once __DIR__.DIRECTORY_SEPARATOR."..".DIRECTORY_SEPARATOR."functions".DIRECTORY_SEPARATOR."str-helpers.php";
 
 interface CliExitCodes {
-    public const SUCCESS_EXIT   = 0; // printInfo should be used for related messages
+    public const int SUCCESS_EXIT   = 0; // printInfo should be used for related messages
     
-    public const FAILURE_EXIT   = 1; // printError should be used for related messages
+    public const int FAILURE_EXIT   = 1; // printError should be used for related messages
     
-    public const EXCEPTION_EXIT = 2; // printError should be used for related messages
+    public const int EXCEPTION_EXIT = 2; // printError should be used for related messages
 }
 
 class CreateControllerReturnValue {
@@ -21,10 +21,14 @@ class CreateControllerReturnValue {
          *  CliExitCodes::SUCCESS_EXIT,
          *  CliExitCodes::EXCEPTION_EXIT or
          *  CliExitCodes::FAILURE_EXIT
+         * 
+         * @psalm-suppress UnusedProperty
          */
         private readonly int $returnCode,
         /**
          * Description of the operation just performed by createController
+         * 
+         * @psalm-suppress UnusedProperty
          */
         private readonly string $returnMessage
     )

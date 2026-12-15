@@ -7,14 +7,15 @@ namespace SlimMvcTools;
  * Description of AppEnvironments
  *
  * @author rotimi
+ * @psalm-suppress UnusedClass
  */
 class AppEnvironments {
 
-    public const DEV = 'development';
+    public const string DEV = 'development';
     
-    public const PRODUCTION = 'production';
+    public const string PRODUCTION = 'production';
     
-    public const STAGING = 'staging';
+    public const string STAGING = 'staging';
     
-    public const TESTING = 'testing';
+    public const string TESTING = 'testing';
 }

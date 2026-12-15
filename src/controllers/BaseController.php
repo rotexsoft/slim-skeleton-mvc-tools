@@ -18,21 +18,23 @@ use \SlimMvcTools\Utils;
  */
 class BaseController
 {
-    public const RESPONSE_CONTENT_TYPE_HEADER_KEY = 'Content-Type';
+    public const string RESPONSE_CONTENT_TYPE_HEADER_KEY = 'Content-Type';
     
-    public const RESPONSE_CONTENT_TYPE_JSON = 'application/json';
+    public const string RESPONSE_CONTENT_TYPE_JSON = 'application/json';
     
-    public const RESPONSE_CONTENT_TYPE_CSV = 'text/csv; charset=UTF-8';
+    public const string RESPONSE_CONTENT_TYPE_CSV = 'text/csv; charset=UTF-8';
     
-    public const RESPONSE_CONTENT_TYPE_HTML = 'text/html; charset=UTF-8';
+    public const string RESPONSE_CONTENT_TYPE_HTML = 'text/html; charset=UTF-8';
     
     /**
-     * View object for rendering layout files.
+     * View object for rendering layout files
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected \Rotexsoft\FileRenderer\Renderer $layout_renderer;
 
     /**
-     * View object for rendering view files associated with controller actions.
+     * View object for rendering view files associated with controller actions
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected \Rotexsoft\FileRenderer\Renderer $view_renderer;
     
@@ -43,6 +45,7 @@ class BaseController
      *      - doLogin
      *  - actionLogout
      *  - actionLoginStatus
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected \Vespula\Auth\Auth $vespula_auth;
     
@@ -71,6 +74,7 @@ class BaseController
     
     /**
      * Object for logging events
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected \Psr\Log\LoggerInterface $logger;
     
@@ -94,7 +98,8 @@ class BaseController
     
     /**
      * Will be used in actionLogin() to construct the url to redirect to upon successful login,
-     * if $_SESSION[self::SESSN_PARAM_LOGIN_REDIRECT] is not set.
+     * if $_SESSION[self::SESSN_PARAM_LOGIN_REDIRECT] is not set
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected string $login_success_redirect_action = 'index';
     
@@ -108,7 +113,8 @@ class BaseController
     
     /**
      * Will be used in actionLogin() to construct the url to redirect to upon successful login,
-     * if $_SESSION[self::SESSN_PARAM_LOGIN_REDIRECT] is not set.
+     * if $_SESSION[self::SESSN_PARAM_LOGIN_REDIRECT] is not set
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected string $login_success_redirect_controller = 'base-controller';
     
@@ -165,12 +171,14 @@ class BaseController
     /**
      * The name of the layout file that will be rendered by $this->layout_renderer inside
      * $this->renderLayout(..)
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected string $layout_template_file_name = 'main-template.php';
     
     /**
      * The name of the view file containing the login form that will be
      * rendered when actionLogin is called
+     * @psalm-suppress PossiblyUnusedProperty
      */
     protected string $login_view_file_name = 'login.php';
     
@@ -183,7 +191,7 @@ class BaseController
      * language that will be used by the locale object to translate strings
      * in your application.
      */
-    public const GET_QUERY_PARAM_SELECTED_LANG = 'selected_lang';
+    public const string GET_QUERY_PARAM_SELECTED_LANG = 'selected_lang';
     
     //////////////////////////////////
     // Session Parameter keys
@@ -193,14 +201,14 @@ class BaseController
      * Key name in $_SESSION whose corresponding value is a path to redirect to
      * after a successful login in your application.
      */
-    public const SESSN_PARAM_LOGIN_REDIRECT = self::class . '_login_redirect_path';
+    public const string SESSN_PARAM_LOGIN_REDIRECT = self::class . '_login_redirect_path';
     
     /**
      * Key name in $_SESSION whose corresponding value is the currently selected
      * language that will be used by the locale object to translate strings
      * in your application.
      */
-    public const SESSN_PARAM_CURRENT_LOCALE_LANG = self::class . '_current_locale_language';
+    public const string SESSN_PARAM_CURRENT_LOCALE_LANG = self::class . '_current_locale_language';
     
     /**
      * @psalm-suppress PossiblyUnusedMethod
@@ -218,6 +226,7 @@ class BaseController
         protected \Psr\Http\Message\ServerRequestInterface $request, 
         /**
          * Response Object
+         * @psalm-suppress PossiblyUnusedProperty
          */
         protected \Psr\Http\Message\ResponseInterface $response
     ) {
@@ -244,8 +253,7 @@ class BaseController
          */
         $this->view_renderer = $this->getContainerItem(ContainerKeys::VIEW_RENDERER);
         
-        $uri_path = ($this->request->getUri() instanceof \Psr\Http\Message\UriInterface)
-                                                ? $this->request->getUri()->getPath() : '';
+        $uri_path = $this->request->getUri()->getPath();
         
         if( 
             ( ($this->controller_name_from_uri === '') || ($this->action_name_from_uri === '') )
@@ -434,6 +442,9 @@ class BaseController
         return $this->response;
     }
     
+    /**
+     * @psalm-suppress PossiblyUnusedMethod
+     */
     public function setResponse(\Psr\Http\Message\ResponseInterface $response): static {
 
         $this->response = $response;
@@ -445,7 +456,8 @@ class BaseController
      * Grab the application setting value with the \SlimMvcTools\AppSettingsKeys::APP_BASE_PATH key from the
      * application's settings array.
      * 
-     * @psalm-suppress MixedInferredReturnType 
+     * @psalm-suppress MixedInferredReturnType
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function getAppBasePath(): string {
         
@@ -494,6 +506,8 @@ class BaseController
      * @param string $path a relative path (not containing your application's base path)
      *                     you want to inject into the src or href attribute of an HTML
      *                     element
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function makeLink(string $path): string {
             
@@ -517,6 +531,7 @@ class BaseController
      * 
      * @psalm-suppress MixedInferredReturnType
      * @psalm-suppress InvalidReturnType
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function renderLayout( string $file_name, array $data = ['content'=>'Content should be placed here!'] ): string {
 
@@ -561,6 +576,7 @@ class BaseController
      * 
      * @psalm-suppress MixedInferredReturnType
      * @psalm-suppress InvalidReturnType
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function renderView( string $file_name, array $data = [] ): string {
 
@@ -572,6 +588,9 @@ class BaseController
          */
         $this->view_renderer = $this->getContainerItem(ContainerKeys::VIEW_RENDERER);  // get new instance for each call to this method renderView
 
+        /**
+         * @psalm-suppress RedundantCondition
+         */
         while( $parent_class !== self::class && ($parent_class !== '' && $parent_class !== false) ) {
 
             $parent_classes[] =
@@ -805,6 +824,8 @@ class BaseController
      * @param string $success_redirect_path a url (absolute or relative) to redirect the application to if
      *                                      the login is successful. It will be changed to the redirect
      *                                      url stored in session (if it exists)
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     protected function doLogin(\Vespula\Auth\Auth $auth, array $credentials, string &$success_redirect_path): string {
         
@@ -1070,6 +1091,8 @@ class BaseController
      * Checks if a user is logged in
      * 
      * @return bool true if user is logged in, false otherwise
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function isLoggedIn(): bool {
         
@@ -1084,7 +1107,9 @@ class BaseController
      * $this->actionLogin().
      *
      * False is returned if the user is logged in and there is no need to redirect to
-     * the login page.
+     * the login page
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function getResponseObjForLoginRedirectionIfNotLoggedIn(): bool|\Psr\Http\Message\ResponseInterface {
 
@@ -1119,6 +1144,8 @@ class BaseController
      * the request uri is executed. Use this method to perform some tasks that
      * should be done before your action method is executed. See
      * MvcRouteHandler->__invoke(...) to see how this method is called
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function preAction(): ResponseInterface {
 
@@ -1135,6 +1162,8 @@ class BaseController
      *                                                      from the action method
      *                                                      that was executed to handle
      *                                                      the matched route in your application
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function postAction(\Psr\Http\Message\ResponseInterface $response): ResponseInterface {
 
@@ -1143,6 +1172,8 @@ class BaseController
 
     /**
      * Stores the current uri (the relative part of the uri) in session
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function storeCurrentUrlForLoginRedirection(): static {
 
@@ -1568,6 +1599,8 @@ class BaseController
 
     /**
      * Redirect to a different url
+     * 
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function redirect(string $url, bool $callMakeLink=true, int $status = 302): ResponseInterface {
 

@@ -5,7 +5,7 @@ namespace SlimMvcTools;
 
 /**
  * Description of JsonErrorRenderer
- *
+ * @psalm-suppress UnusedClass
  * @author rotimi
  */
 class JsonErrorRenderer extends \Slim\Error\Renderers\JsonErrorRenderer {

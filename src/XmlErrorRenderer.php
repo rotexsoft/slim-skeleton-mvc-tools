@@ -6,6 +6,7 @@ namespace SlimMvcTools;
 /**
  * Description of XmlErrorRenderer
  *
+ * @psalm-suppress UnusedClass
  * @author rotimi
  */
 class XmlErrorRenderer extends \Slim\Error\Renderers\XmlErrorRenderer {
