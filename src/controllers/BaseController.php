@@ -528,12 +528,21 @@ class BaseController
      *                    will result in a variable named $content (with a
      *                    value of 'yabadabadoo') being available in the layout
      *                    file (i.e. the file named $file_name).
+     * @param bool $convertFileNotFoundToHttpNotFoundException true if you want this method to
+     *                                                          throw the HttpNotFoundException
+     *                                                          or false if you want this method 
+     *                                                          to throw the FileNotFoundException
+     *                                                          when the specified file contained
+     *                                                          in $file_name can't be located
+     * 
+     * @throws \Slim\Exception\HttpNotFoundException
+     * @throws \Rotexsoft\FileRenderer\FileNotFoundException
      * 
      * @psalm-suppress MixedInferredReturnType
      * @psalm-suppress InvalidReturnType
      * @psalm-suppress PossiblyUnusedMethod
      */
-    public function renderLayout( string $file_name, array $data = ['content'=>'Content should be placed here!'] ): string {
+    public function renderLayout( string $file_name, array $data = ['content'=>'Content should be placed here!'], bool $convertFileNotFoundToHttpNotFoundException=true ): string {
 
         $data['controller_object'] = $this;
         
@@ -551,10 +560,19 @@ class BaseController
             
         } catch (\Rotexsoft\FileRenderer\FileNotFoundException $ex) {
             
-            $this->forceHttp404(
-                $this->vespula_locale->gettext('error_layout_not_found'),
-                null, $ex
-            );
+            if($convertFileNotFoundToHttpNotFoundException) {
+                
+                // Throw \Slim\Exception\HttpNotFoundException
+                $this->forceHttp404(
+                    $this->vespula_locale->gettext('error_layout_not_found'),
+                    null, $ex
+                );
+                
+            } else {
+                
+                // Throw \Rotexsoft\FileRenderer\FileNotFoundException
+                throw $ex;
+            }
         }
     }
 
@@ -573,12 +591,21 @@ class BaseController
      *                    will result in a variable named $content (with a
      *                    value of 'yabadabadoo') being available in the view
      *                    file (i.e. the file named $file_name).
+     * @param bool $convertFileNotFoundToHttpNotFoundException true if you want this method to
+     *                                                          throw the HttpNotFoundException
+     *                                                          or false if you want this method 
+     *                                                          to throw the FileNotFoundException
+     *                                                          when the specified file contained
+     *                                                          in $file_name can't be located
+     * 
+     * @throws \Slim\Exception\HttpNotFoundException
+     * @throws \Rotexsoft\FileRenderer\FileNotFoundException
      * 
      * @psalm-suppress MixedInferredReturnType
      * @psalm-suppress InvalidReturnType
      * @psalm-suppress PossiblyUnusedMethod
      */
-    public function renderView( string $file_name, array $data = [] ): string {
+    public function renderView( string $file_name, array $data = [], bool $convertFileNotFoundToHttpNotFoundException=true ): string {
 
         $parent_classes = [];
         $parent_class = get_parent_class($this);
@@ -643,10 +670,19 @@ class BaseController
             
         } catch (\Rotexsoft\FileRenderer\FileNotFoundException $ex) {
             
-            $this->forceHttp404(
-                $this->vespula_locale->gettext('error_view_not_found'),
-                null, $ex
-            );
+            if($convertFileNotFoundToHttpNotFoundException) {
+                
+                // Throw \Slim\Exception\HttpNotFoundException
+                $this->forceHttp404(
+                    $this->vespula_locale->gettext('error_view_not_found'),
+                    null, $ex
+                );
+                
+            } else {
+                
+                // Throw \Rotexsoft\FileRenderer\FileNotFoundException
+                throw $ex;
+            }
         }
     }
 
