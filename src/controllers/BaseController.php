@@ -1490,14 +1490,18 @@ class BaseController
         
         if($jsonData === false) {
             
-            $this->response = 
-                $this->response
-                     ->withStatus(500, $jsonConversionFailureErrorMsg);
-            
             $this->logError(
                 $jsonConversionFailureErrorMsg 
                 . PHP_EOL . \var_export($data, true)
             );
+            
+            /** @psalm-suppress MixedArgument */
+            return $this->response
+                        ->withHeader(
+                            static::RESPONSE_CONTENT_TYPE_HEADER_KEY,
+                            static::RESPONSE_CONTENT_TYPE_JSON
+                        )
+                        ->withStatus(500, $jsonConversionFailureErrorMsg);
         }
         
         /** @psalm-suppress MixedArgument */

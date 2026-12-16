@@ -429,6 +429,34 @@ class BaseControllerTest extends \PHPUnit\Framework\TestCase
         );
     }
     
+    public function testThat_renderLayout_ThrowsExpectedException1() {
+        
+        $this->expectException(\Slim\Exception\HttpNotFoundException::class);
+        
+        $req = $this->newRequest('http://google.com/');
+        $resp = $this->newResponse();
+        $psr11Container = $this->getContainer();
+        
+        $controller = new BaseController(
+            $psr11Container, '', '', $req, $resp
+        );
+        $controller->renderLayout('non-exitent-layout-file.php', [], true);
+    }
+    
+    public function testThat_renderLayout_ThrowsExpectedException2() {
+        
+        $this->expectException(\Rotexsoft\FileRenderer\FileNotFoundException::class);
+        
+        $req = $this->newRequest('http://google.com/');
+        $resp = $this->newResponse();
+        $psr11Container = $this->getContainer();
+        
+        $controller = new BaseController(
+            $psr11Container, '', '', $req, $resp
+        );
+        $controller->renderLayout('non-exitent-layout-file.php', [], false);
+    }
+    
     public function testThat_renderView_WorksAsExpected() {
         
         $req = $this->newRequest('http://google.com/');
@@ -469,6 +497,35 @@ class BaseControllerTest extends \PHPUnit\Framework\TestCase
         );
         self::assertEquals('grand-child-controller', $controller3->getControllerNameFromUri());
         self::assertEquals('', $controller3->getActionNameFromUri());
+    }
+    
+    
+    public function testThat_renderView_ThrowsExpectedException1() {
+        
+        $this->expectException(\Slim\Exception\HttpNotFoundException::class);
+        
+        $req = $this->newRequest('http://google.com/');
+        $resp = $this->newResponse();
+        $psr11Container = $this->getContainer();
+        
+        $controller = new BaseController(
+            $psr11Container, '', '', $req, $resp
+        );
+        $controller->renderView('non-exitent-view-file.php', [], true);
+    }
+    
+    public function testThat_renderView_ThrowsExpectedException2() {
+        
+        $this->expectException(\Rotexsoft\FileRenderer\FileNotFoundException::class);
+        
+        $req = $this->newRequest('http://google.com/');
+        $resp = $this->newResponse();
+        $psr11Container = $this->getContainer();
+        
+        $controller = new BaseController(
+            $psr11Container, '', '', $req, $resp
+        );
+        $controller->renderView('non-exitent-view-file.php', [], false);
     }
     
     #[PHPUnit\Framework\Attributes\RunInSeparateProcess]

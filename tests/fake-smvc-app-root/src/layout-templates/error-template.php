@@ -18,6 +18,7 @@ If your app bootstrapping fails, this file will be used as final fallback error 
         <h1>{{{ERROR_HEADING}}}</h1>     <!-- title injected by \SlimMvcTools\HtmlErrorRenderer->renderHtmlBody(string $title = '', string $html = '') -->
         <br>
         <div>{{{ERROR_DETAILS}}}</div>   <!-- error message body injected by \SlimMvcTools\HtmlErrorRenderer->renderHtmlBody(string $title = '', string $html = '') -->
+        <div>{{APP_BASE_PATH}} is <strong>{{{APP_BASE_PATH}}}</strong></div>   <!-- error message body injected by \SlimMvcTools\HtmlErrorRenderer->renderHtmlBody(string $title = '', string $html = '') -->
         <br>
         <a href="#" onclick="window.history.go(-1)">Go Back Yooooooooooo</a>
     </body>
