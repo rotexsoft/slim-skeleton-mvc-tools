@@ -331,7 +331,8 @@ class BaseController
             array_key_exists(self::GET_QUERY_PARAM_SELECTED_LANG, $query_params)
             && in_array(
                 $query_params[self::GET_QUERY_PARAM_SELECTED_LANG], 
-                $this->getContainerItem(ContainerKeys::VALID_LOCALES)
+                $this->getContainerItem(ContainerKeys::VALID_LOCALES),
+                true
             )
         ) {
             // User specified a language in the uri which is an acceptable

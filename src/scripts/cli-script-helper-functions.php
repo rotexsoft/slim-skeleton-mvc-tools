@@ -316,10 +316,10 @@ function createController($argc, array $argv): CreateControllerReturnValue {
     $ds = DIRECTORY_SEPARATOR;
 
     if (
-        in_array('--help', $argv)
-        || in_array('-help', $argv)
-        || in_array('-h', $argv)
-        || in_array('-?', $argv)
+        in_array('--help', $argv, true)
+        || in_array('-help', $argv, true)
+        || in_array('-h', $argv, true)
+        || in_array('-?', $argv, true)
         || $argc < 5
     ) {
         return new CreateControllerReturnValue(
@@ -332,15 +332,15 @@ function createController($argc, array $argv): CreateControllerReturnValue {
         if (
            (
                 $argc === 5
-                && ( in_array('--controller-name', $argv) || in_array('-c', $argv) )
-                && ( in_array('--path-to-src-folder', $argv) || in_array('-p', $argv) )
+                && ( in_array('--controller-name', $argv, true) || in_array('-c', $argv, true) )
+                && ( in_array('--path-to-src-folder', $argv, true) || in_array('-p', $argv, true) )
             )
             ||
            (
                 $argc >= 7
-                && ( in_array('--controller-name', $argv) || in_array('-c', $argv) )
-                && ( in_array('--path-to-src-folder', $argv) || in_array('-p', $argv) )
-                && ( in_array('--extends-controller', $argv) || in_array('-e', $argv) )
+                && ( in_array('--controller-name', $argv, true) || in_array('-c', $argv, true) )
+                && ( in_array('--path-to-src-folder', $argv, true) || in_array('-p', $argv, true) )
+                && ( in_array('--extends-controller', $argv, true) || in_array('-e', $argv, true) )
             )
         ) {
             $templates_dir = dirname(__DIR__).$ds.'templates'.$ds;
